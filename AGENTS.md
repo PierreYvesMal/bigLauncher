@@ -34,6 +34,4 @@ sleeps, so kiosk deployments must keep the tablet/browser awake.
 - The display's content comes from `/api/display`; report request failures in
   the UI rather than silently substituting content.
 - There is no build step or third-party Python dependency. Start the app with
-  `python3 server.py`. Validate backend changes with Python syntax checks and
-  HTTP smoke tests; validate `app.js` with `node --check` when Node.js is
-  available. No automated test suite is currently configured.
+  `python3 server.py`.
