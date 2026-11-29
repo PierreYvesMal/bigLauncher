@@ -1,3 +1,23 @@
+```
+sshpi
+cd bigLauncher/Activities/
+. venv/bin/activate
+python3 activities.py
+```
+
+```
+sshpi
+cd bigLauncher/
+. venv/bin/activate
+python3 main.py
+```
+
+```
+sshpi
+cd bigLauncher/
+./launchFrontend.sh
+```
+
 # Tablet kiosk
 
 A simple, touch-friendly kiosk page with shortcuts for Facebook Messages, Gmail,
