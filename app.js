@@ -234,6 +234,41 @@ function KioskApp() { // Triggered when below variable change via their setters
     };
   }, [screen]);
 
+  React.useEffect(() => {
+    let active = true;
+    let timeoutId;
+    let lastPressCount = null;
+
+    async function checkButton() {
+      try {
+        const response = await fetch("/api/button", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Button service returned ${response.status}`);
+        }
+        const data = await response.json();
+        if (typeof data.press_count !== "number") {
+          throw new Error("Button service returned an invalid response");
+        }
+        if (lastPressCount !== null && data.press_count > lastPressCount) {
+          setScreen("home");
+        }
+        lastPressCount = data.press_count;
+      } catch (error) {
+        console.error("Could not read the GPIO button state:", error);
+      } finally {
+        if (active) {
+          timeoutId = window.setTimeout(checkButton, 250);
+        }
+      }
+    }
+
+    checkButton();
+    return () => {
+      active = false;
+      window.clearTimeout(timeoutId);
+    };
+  }, []);
+
   return screen === "display"
     ? React.createElement(Display, { onBack: () => setScreen("home") })
     : React.createElement(Home, { onOpenDisplay: () => setScreen("display") });
